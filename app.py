@@ -82,9 +82,22 @@ st.markdown(
 was zählt, ist das **wahre Ziel T**. Beide sind Kosten, kleiner ist besser. Die **Optimierungsstärke k** heißt: unter k zufällig gezogenen Plänen den mit dem kleinsten P wählen; k = ∞ ist das Optimum von P.
 Der Erwartungswert von T wird **exakt** gerechnet. Die Kurve zeigt, ob der wahre Wert mit der Stärke nur besser wird oder irgendwann wieder steigt.
 
+Wer das Thema zuerst ohne Fachbegriffe verstehen will, öffnet „💬 In einfachen Worten“.
+
 Weiter unten: **🔬 Die Kurve**, **🔬 Der Fluch des Gewinners**, **🔬 Welche Art von Ersatzziel**, **🔬 Wie oft und wie viel?**, **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/goodhart-kurve-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Stellen Sie sich vor, Aufgaben werden auf Personen verteilt. Was zählt, sind die wahren Kosten. Gemessen wird aber nur eine Kennzahl, die dafür einsteht und danebenliegen kann. Die Demo wählt unter zufällig ausgewählten Verteilungen die mit der besten Kennzahl, erst unter zwei, dann unter immer mehr. Im Mittel wird die Kennzahl dabei besser. Die wahren Kosten können zunächst mit sinken und ab einem Punkt wieder steigen: Vergleicht man viele Verteilungen, gewinnt auch eine, die nur zufällig oder wegen einer Lücke der Kennzahl gut aussieht. Ob und wo das geschieht, hängt vom Fall ab. Es ist ein stark vereinfachtes Rechenbild mit zufällig erzeugten Zahlen, keine Aussage über echte Betriebe.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/goodhart-kurve-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 
 with st.expander("So funktioniert der Vergleich", expanded=True):
     st.markdown(
@@ -233,6 +246,28 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/goodhart-kurve-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind Pläne (Zuordnungen von Personen auf Aufgaben) mit je einem Ersatzziel $P$ und einem wahren Ziel $T$, beide Kosten, und eine Optimierungsstärke $k$. Gesucht ist, wie sich der erwartete wahre Wert $\mathbb{E}[T](k)$ ändert, wenn man unter $k$ zufällig gezogenen Plänen den mit dem kleinsten $P$ wählt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $N$, $n$ | Zahl der Pläne ($N = n!$), Zahl der Personen und Aufgaben |
+| $P_j$, $T_j$ | Ersatzziel und wahres Ziel des Plans $j$ (Kosten, kleiner ist besser) |
+| $k$ | Optimierungsstärke: Zahl der zufällig gezogenen Pläne, aus denen der mit dem kleinsten $P$ gewählt wird; $k = \infty$ ist das Optimum von $P$ |
+| $r$ (Rang) | Rang eines Plans, nach $P$ aufsteigend sortiert |
+| $q_r(k)$ | Wahrscheinlichkeit, dass der Plan auf Rang $r$ gewählt wird |
+| $T_{(r)}$, $P_{(r)}$ | wahres Ziel und Ersatzziel des Plans auf Rang $r$ |
+| $\mathbb{E}[T](k)$, $\mathbb{E}[P](k)$ | Erwartungswert von $T$ bzw. $P$ über die Wahl |
+| $a_{i\pi(i)}$, $\varepsilon$, $\sigma$ | Kosten, wenn Person $i$ die Aufgabe $\pi(i)$ übernimmt; Messfehler und seine Standardabweichung |
+| $h_{i\pi(i)}$, $w$ | verdeckte Kosten und ihr Gewicht im wahren Ziel |
+| $r$ (Korrelation), $\Phi$, $z_1$, $z_2$ | Korrelation der verdeckten Kosten mit den Kosten $a$; Verteilungsfunktion der Standardnormalverteilung; unabhängige Standardnormale |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/goodhart-kurve-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Optimierungsstärke.** Gegeben $N$ Pläne mit Ersatzziel $P_j$ und wahrem Ziel $T_j$. Sortiert man nach $P$ aufsteigend (stabil), Rang $r = 1, \dots, N$. Zieht man $k$ Pläne gleichverteilt mit Zurücklegen und wählt den mit dem kleinsten $P$, wird der Plan auf Rang $r$ mit Wahrscheinlichkeit
