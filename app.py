@@ -156,7 +156,7 @@ st.markdown("---")
 # --- Experimente ---------------------------------------------------------------------------------------------------------------------------
 
 st.subheader("🔬 Die Kurve")
-st.caption("Alle Pläne mit Ersatzziel (waagerecht) und wahrem Ziel (senkrecht). Der Optimierer wählt den Plan ganz links; der wahre beste Plan liegt meist woanders (bei kleinem Messfehler kann es derselbe Plan sein).")
+st.caption("Alle Pläne mit Ersatzziel (waagerecht) und wahrem Ziel (senkrecht). Der Optimierer wählt den Plan ganz links; der wahre beste Plan kann derselbe oder ein anderer Plan sein.")
 st.plotly_chart(build_cloud(a.p, a.t, stt["idx_p"], stt["idx_t"], cur["et"]), width="stretch", key="cloud_chart")
 st.markdown(f"Der Optimierer wählt bei k = ∞ den Plan mit **P = {de(stt['p_opt'])}** und **T = {de(stt['t_of_p_opt'])}**; der wahre beste Plan hat **T = {de(stt['t_best'])}**. "
             f"Das P-Optimum ist bei T besser als {pct(1 - stt['percentile'])} der {stt['n_plans']} Pläne. Rangkorrelation von P und T über alle Pläne (Spearman): **{de(stt['spearman'], 2)}**.")

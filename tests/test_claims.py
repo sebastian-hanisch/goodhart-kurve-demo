@@ -86,7 +86,7 @@ def test_max_claims(maxsw):
 def test_spearman_claims(spearman, hidden, noise):
     vals = [round(v[1], 2) for v in spearman.values()]
     assert vals == [0.78, 0.84, 0.5, -0.62, 0.49]
-    _claim("Rauschen σ = 25: **0,78**; verdeckt w = 1, r = +0,5: **0,84**; r = −0,5: **0,50**; w = 2, r = −0,9: **−0,62**; Summe gegen Maximum: **0,49**")
+    _claim("Rauschen σ = 25: **0,78**; verdeckt w = 1, r = +0,5: **0,84**; w = 1, r = −0,5: **0,50**; w = 2, r = −0,9: **−0,62**; Summe gegen Maximum: **0,49**")
     assert (noise[25]["declines"], hidden[(1, 50)]["declines"]) == (12, 11)
     _claim("Trotz 0,78 steigt T nach dem Minimum in **12** von 20 Instanzen (Rauschen σ = 25), trotz 0,84 in **11** von 20 (verdeckt, w = 1, r = +0,5)")
 

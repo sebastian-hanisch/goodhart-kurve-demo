@@ -43,8 +43,8 @@ PRESET_HELP = {
     "Der Fluch des Gewinners": "Am Optimum verspricht das Ersatzziel −49,9 (ein Messfehler macht Kosten negativ), und es gilt 291,5: die Wirklichkeit liegt 117 % über dem Versprechen.",
     "Positive Korrelation verhindert den Anstieg nicht": "Spearman-Rangkorrelation 0,85 von Ersatzziel und wahrem Ziel, und trotzdem steigt der wahre Wert nach k = 2^11 um 17,2 %.",
     "Das Optimum ist schlechter als ein Zufallsplan": "Bei σ = 100 ist das Optimum des Ersatzziels (E[T] = 422,6) schlechter als ein Zufallsplan (400,3) und bei T schlechter als 61 % der Pläne.",
-    "Verdeckte Kosten: Optimieren bringt fast nichts": "Das Optimieren bringt höchstens 1,2 % (bei k = 8) und schadet danach um 19,7 %; das Optimum ist bei T schlechter als 94 % der Pläne.",
-    "Verdeckte Kosten: Optimieren schadet sofort": "Das Minimum liegt bei k = 1: jedes Optimieren des Ersatzziels verschlechtert den wahren Wert (Rangkorrelation −0,59), das Optimum ist schlechter als 96 % der Pläne.",
+    "Verdeckte Kosten: Optimieren bringt fast nichts": "Das Optimieren bringt höchstens 1,2 % (bei k = 8) und schadet danach um 19,7 %; das Optimum ist bei T besser als nur 5,8 % der Pläne.",
+    "Verdeckte Kosten: Optimieren schadet sofort": "Das Minimum liegt bei k = 1: jedes Optimieren des Ersatzziels verschlechtert den wahren Wert (Rangkorrelation −0,59); am Optimum liegt der wahre Wert 13,1 % über dem bei k = 1.",
     "Summe statt Maximum: meist harmlos": "Die Summe als Ersatz für das Maximum: der wahre Wert ist am Optimum am besten (52,5 % besser als bei k = 1).",
     "Kleinstes Beispiel (n = 3)": "Sechs Pläne: E[T] ist bei k = 4 am besten (264,3), am Optimum des Ersatzziels 296,3 (12,1 % mehr).",
 }
