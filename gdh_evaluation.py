@@ -182,7 +182,7 @@ def spearman_sweep(n: int = C.SWEEP_N, seeds=C.SPEARMAN_SEEDS) -> dict:
 def verdict_curve(st: dict) -> tuple[str, str]:
     """Experiment Kurve: wo ist der wahre Wert am besten, und was passiert danach?"""
     if not st["declines"]:
-        return "info", (f"Hier wird der wahre Wert mit jeder Stärke besser: das Minimum liegt bei k = ∞ (E[T] = {de(st['min'])}, {pct(st['gain'])} besser als bei k = 1). "
+        return "info", (f"Hier ist der wahre Wert am Optimum am besten: das Minimum liegt bei k = ∞ (E[T] = {de(st['min'])}, {pct(st['gain'])} besser als bei k = 1); die Kurve kann dazwischen kurz ansteigen. "
                         f"Das P-Optimum ist bei T besser als {pct(1 - st['percentile'])} der Pläne.")
     if st["harm"]:
         return "warning", (f"**Optimieren schadet:** der wahre Wert ist bei k = {k_text(st['e'])} am besten (E[T] = {de(st['min'])}) und steigt danach bis k = ∞ um **{pct(st['rise'])}**; "

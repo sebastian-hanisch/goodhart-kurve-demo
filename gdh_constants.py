@@ -31,7 +31,7 @@ COLOR_MARK = "#d8a13a"
 PRESETS = {
     "Rauschen: erst besser, dann schlechter": {"n": 8, "model": 0, "seed": 100000, "sigma": 50, "corr": 0, "w": 1, "k_exp": 13},
     "Der Fluch des Gewinners": {"n": 8, "model": 0, "seed": 100010, "sigma": 50, "corr": 0, "w": 1, "k_exp": 21},
-    "Positive Korrelation schützt nicht": {"n": 8, "model": 1, "seed": 100004, "sigma": 50, "corr": 50, "w": 1, "k_exp": 21},
+    "Positive Korrelation verhindert den Anstieg nicht": {"n": 8, "model": 1, "seed": 100004, "sigma": 50, "corr": 50, "w": 1, "k_exp": 21},
     "Das Optimum ist schlechter als ein Zufallsplan": {"n": 8, "model": 0, "seed": 100016, "sigma": 100, "corr": 0, "w": 1, "k_exp": 21},
     "Verdeckte Kosten: Optimieren bringt fast nichts": {"n": 8, "model": 1, "seed": 100014, "sigma": 50, "corr": -50, "w": 2, "k_exp": 21},
     "Verdeckte Kosten: Optimieren schadet sofort": {"n": 8, "model": 1, "seed": 100000, "sigma": 50, "corr": -90, "w": 2, "k_exp": 21},
@@ -41,10 +41,10 @@ PRESETS = {
 PRESET_HELP = {
     "Rauschen: erst besser, dann schlechter": "Der wahre Wert ist bei k = 2^13 am besten (250,0; 39,3 % besser als bei k = 1) und steigt bis zum Optimum des Ersatzziels um 10,3 % auf 275,8.",
     "Der Fluch des Gewinners": "Am Optimum verspricht das Ersatzziel −49,9 (ein Messfehler macht Kosten negativ), und es gilt 291,5: die Wirklichkeit liegt 117 % über dem Versprechen.",
-    "Positive Korrelation schützt nicht": "Spearman-Rangkorrelation 0,85 von Ersatzziel und wahrem Ziel, und trotzdem steigt der wahre Wert nach k = 2^11 um 17,2 %.",
+    "Positive Korrelation verhindert den Anstieg nicht": "Spearman-Rangkorrelation 0,85 von Ersatzziel und wahrem Ziel, und trotzdem steigt der wahre Wert nach k = 2^11 um 17,2 %.",
     "Das Optimum ist schlechter als ein Zufallsplan": "Bei σ = 100 ist das Optimum des Ersatzziels (E[T] = 422,6) schlechter als ein Zufallsplan (400,3) und bei T schlechter als 61 % der Pläne.",
     "Verdeckte Kosten: Optimieren bringt fast nichts": "Das Optimieren bringt höchstens 1,2 % (bei k = 8) und schadet danach um 19,7 %; das Optimum ist bei T schlechter als 94 % der Pläne.",
     "Verdeckte Kosten: Optimieren schadet sofort": "Das Minimum liegt bei k = 1: jedes Optimieren des Ersatzziels verschlechtert den wahren Wert (Rangkorrelation −0,59), das Optimum ist schlechter als 96 % der Pläne.",
-    "Summe statt Maximum: meist harmlos": "Die Summe als Ersatz für das Maximum: der wahre Wert wird mit jeder Stärke besser (52,5 % bis zum Optimum).",
+    "Summe statt Maximum: meist harmlos": "Die Summe als Ersatz für das Maximum: der wahre Wert ist am Optimum am besten (52,5 % besser als bei k = 1).",
     "Kleinstes Beispiel (n = 3)": "Sechs Pläne: E[T] ist bei k = 4 am besten (264,3), am Optimum des Ersatzziels 296,3 (12,1 % mehr).",
 }

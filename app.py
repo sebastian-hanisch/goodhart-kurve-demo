@@ -3,7 +3,7 @@ Sebastian Hanisch - Operations Research und Machine Learning
 
 Stück 8 der Reihe „Zielfunktionsdesign“: dieselbe Zuordnung wie in Stück 1 bis 6, aber der Optimierer sieht nur ein Ersatzziel P, während das wahre Ziel T zählt.
 Die Demo zeigt, wie sich T verhält, wenn man P stärker optimiert (Best-of-k, exakt gerechnet, bis zum Optimum), wo es am besten ist, wie stark es danach wieder steigt,
-wie groß die Lücke zwischen Versprechen und Wirklichkeit ist und warum eine positive Korrelation nicht schützt.
+wie groß die Lücke zwischen Versprechen und Wirklichkeit ist und warum eine positive Korrelation den Anstieg nicht verhindert.
 
 Lauffähig mit: streamlit run app.py
 """
@@ -156,7 +156,7 @@ st.markdown("---")
 # --- Experimente ---------------------------------------------------------------------------------------------------------------------------
 
 st.subheader("🔬 Die Kurve")
-st.caption("Alle Pläne mit Ersatzziel (waagerecht) und wahrem Ziel (senkrecht). Der Optimierer wählt den Plan ganz links; der wahre beste Plan liegt woanders.")
+st.caption("Alle Pläne mit Ersatzziel (waagerecht) und wahrem Ziel (senkrecht). Der Optimierer wählt den Plan ganz links; der wahre beste Plan liegt meist woanders (bei kleinem Messfehler kann es derselbe Plan sein).")
 st.plotly_chart(build_cloud(a.p, a.t, stt["idx_p"], stt["idx_t"], cur["et"]), width="stretch", key="cloud_chart")
 st.markdown(f"Der Optimierer wählt bei k = ∞ den Plan mit **P = {de(stt['p_opt'])}** und **T = {de(stt['t_of_p_opt'])}**; der wahre beste Plan hat **T = {de(stt['t_best'])}**. "
             f"Das P-Optimum ist bei T besser als {pct(1 - stt['percentile'])} der {stt['n_plans']} Pläne. Rangkorrelation von P und T über alle Pläne (Spearman): **{de(stt['spearman'], 2)}**.")
@@ -164,7 +164,7 @@ st.markdown(f"Der Optimierer wählt bei k = ∞ den Plan mit **P = {de(stt['p_op
 st.markdown("---")
 
 st.subheader("🔬 Der Fluch des Gewinners")
-st.caption("Je stärker der Optimierer auswählt, desto mehr wählt er Pläne, deren Ersatzziel zufällig oder systematisch zu gut aussieht: das Versprechen und die Wirklichkeit gehen auseinander.")
+st.caption("Je stärker der Optimierer auswählt, desto mehr wählt er Pläne, deren Ersatzziel zufällig oder systematisch zu gut aussieht: das Versprechen und die Wirklichkeit gehen im Allgemeinen auseinander (je Instanz nicht unbedingt stetig).")
 kind, text = verdict_gap(stt)
 getattr(st, kind)(text)
 if promise:

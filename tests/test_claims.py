@@ -73,7 +73,7 @@ def test_hidden_claims(hidden):
         _claim("Median " + _slash([hidden[(w, r)]["rise"][1] for r in cs], ev.pct).replace("20,5 %", "**20,5 %**") if w == 2 else "Anstieg Median " + _slash([hidden[(w, r)]["rise"][1] for r in cs], ev.pct))
         _claim("Maximum " + _slash([hidden[(w, r)]["rise"][2] for r in cs], ev.pct))
     assert _slash([hidden[(2, r)]["k"][1] for r in cs], lambda v: f"{int(v):,}".replace(",", " ")) == "49 152 / 8 192 / 12 / 1"
-    _claim("Minimum der Kurve im Median bei k = 49 152 / 8 192 / 12 / 1")
+    _claim("Minimum der Kurve im Median zwischen k = 2¹⁵ und 2¹⁶ / bei 8 192 / zwischen 8 und 16 / bei 1")
     assert ev.pct(hidden[(2, -90)]["perc"][1]) == "99,8 %"
     _claim("Perzentil des P-Optimums 99,8 %")
 

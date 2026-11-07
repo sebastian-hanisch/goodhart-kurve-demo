@@ -22,7 +22,7 @@ def test_curve_verdict_distinguishes_rise_harm_and_no_rise():
     assert "bei k = 1 am besten (E[T] = 1198,6)" in ev.verdict_curve(st)[1]
     a, st, cur = _all(P_MAX)
     kind, text = ev.verdict_curve(st)
-    assert kind == "info" and text.startswith("Hier wird der wahre Wert mit jeder Stärke besser: das Minimum liegt bei k = ∞ (E[T] = 44,0, 52,5 % besser als bei k = 1)")
+    assert kind == "info" and text.startswith("Hier ist der wahre Wert am Optimum am besten: das Minimum liegt bei k = ∞ (E[T] = 44,0, 52,5 % besser als bei k = 1)")
     a, st, cur = _all(P_N3)
     assert "bei k = **4** am besten (E[T] = 264,3, 11,7 % besser als bei k = 1)" in ev.verdict_curve(st)[1] and "um 12,1 %** auf 296,3" in ev.verdict_curve(st)[1]
 
