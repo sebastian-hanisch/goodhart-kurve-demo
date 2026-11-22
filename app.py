@@ -78,7 +78,7 @@ with st.container(key="kopf"):
     st.title("📈 Die Goodhart-Kurve")
 st.markdown(
     """
-**Was passiert, wenn man ein Ersatzziel stärker optimiert?** Dieselbe Aufgabe wie in Stück 1 bis 6: **n Personen** übernehmen **n Aufgaben**. Der Optimierer sieht aber nur ein **Ersatzziel P** (was gemessen wird);
+**Was passiert, wenn man ein Ersatzziel stärker optimiert?** Dieselbe Aufgabe wie in Stück 1 bis 6: **n Personen** übernehmen **n Aufgaben**. Der Optimierer sieht aber nur ein **Ersatzziel P** (englisch Proxy; was gemessen wird);
 was zählt, ist das **wahre Ziel T**. Beide sind Kosten, kleiner ist besser. Die **Optimierungsstärke k** heißt: unter k zufällig gezogenen Plänen den mit dem kleinsten P wählen; k = ∞ ist das Optimum von P.
 Der Erwartungswert von T wird **exakt** gerechnet. Die Kurve zeigt, ob der wahre Wert mit der Stärke nur besser wird oder irgendwann wieder steigt.
 
