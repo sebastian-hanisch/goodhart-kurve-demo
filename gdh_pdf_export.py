@@ -26,7 +26,7 @@ def build_pdf(a: Analysis) -> bytes:
     pdf.set_font("Helvetica", "B", 15)
     pdf.cell(0, 9, _s("Die Goodhart-Kurve"), new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("Helvetica", "", 10)
-    extra = f", sigma {s.sigma}" if s.name == "noise" else (f", r {de(s.corr / 100, 1)}, w {s.w}" if s.name == "hidden" else "")
+    extra = f", sigma {s.sigma}" if s.name == "noise" else (f", Korrelation {de(s.corr / 100, 1)}, w {s.w}" if s.name == "hidden" else "")
     pdf.multi_cell(0, 5, _s(f"{s.n} Personen, {s.n} Aufgaben, Modell: {C.MODEL_NAMES[s.name]}{extra}, Seed {s.seed}. Alles simuliert."), new_x="LMARGIN", new_y="NEXT")
     pdf.ln(3)
     pdf.multi_cell(0, 5, _s(f"Bester wahrer Wert bei k = {k_text(st['e'])}: E[T] = {de(st['min'])} ({de(st['gain'] * 100)} % besser als bei k = 1); beim Optimum des Ersatzziels E[T] = {de(st['et_inf'])} "

@@ -126,7 +126,7 @@ with st.sidebar:
     st.markdown("**Parameter des Ersatzziels**")
     sigma = st.slider("Messfehler σ je Eintrag (nur Rauschen)", *bounds("sigma_slider"), key="sigma_slider", step=C.SIGMA_STEP,
                       help="Die Einträge liegen zwischen 0 und 100; der Messfehler ist normal verteilt, mittelwertfrei, unabhängig je Eintrag.")
-    corr = st.slider("Korrelation r der verdeckten Kosten mit A in % (nur verdeckte Kosten)", *bounds("corr_slider"), key="corr_slider", step=C.CORR_STEP,
+    corr = st.slider("Korrelation ρ der verdeckten Kosten mit A in % (nur verdeckte Kosten)", *bounds("corr_slider"), key="corr_slider", step=C.CORR_STEP,
                      help="Negativ heißt: Wo A klein ist, ist die verdeckte Kostenmatrix H tendenziell groß.")
     w = st.slider("Gewicht w der verdeckten Kosten im wahren Ziel (nur verdeckte Kosten)", *bounds("w_slider"), key="w_slider", help="T = Summe A + w · Summe H.")
     st.markdown("**Optimierungsstärke**")
@@ -218,7 +218,7 @@ if st.toggle("Verdeckte Kosten und Summe gegen Maximum nachrechnen (je w und r)"
     hid_res, max_res = _hidden_sweep()
     kind, text = verdict_hidden_sweep(hid_res)
     getattr(st, kind)(text)
-    st.plotly_chart(build_decline_bars([f"w = {w_}, r = {de(r_ / 100, 1)}" for (w_, r_) in hid_res], [x["declines"] for x in hid_res.values()], [x["harm"] for x in hid_res.values()]), width="stretch", key="sweep_hidden_chart")
+    st.plotly_chart(build_decline_bars([f"w = {w_}, ρ = {de(r_ / 100, 1)}" for (w_, r_) in hid_res], [x["declines"] for x in hid_res.values()], [x["harm"] for x in hid_res.values()]), width="stretch", key="sweep_hidden_chart")
     kind, text = verdict_max_sweep(max_res)
     getattr(st, kind)(text)
 if st.toggle("Schützt eine positive Korrelation? Rangkorrelation und Anstieg nachrechnen", value=False, key="sweep_corr"):
@@ -235,7 +235,7 @@ st.markdown(
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
 | **Best-of-k als Optimierungsstärke** | Ein Gradientenverfahren, eine Population oder ein Löser mit Toleranz verstärken ihre Wirkung anders; die Kurve gilt für diese eine Art zu optimieren | Dokumentation des Verfahrens |
-| **Drei Rechenmodelle, normaler Messfehler, Gauß-Kopula** | Schiefe Fehler, abhängige Fehler und andere Abhängigkeiten ändern die Kurve; die Namen der Arten von Ersatzzielen sind hier nur Anlehnung | Manheim und Garrabrant (nur Abstract gelesen) |
+| **Drei Rechenmodelle, normaler Messfehler, Gauß-Kopula** | Schiefe Fehler, abhängige Fehler und andere Abhängigkeiten ändern die Kurve; die Namen der Arten von Ersatzzielen sind hier nur Anlehnung | Manheim und Garrabrant (vier Arten von Goodhart-Effekten) |
 | **Der Anstieg ist eine Aussage über die Instanz** | Das P-Optimum ist ein einzelner Plan mit zufällig verzerrtem P; über andere Messfehler gemittelt sieht die Kurve anders aus | – |
 | **n ≤ 8, alle Pläne aufgezählt** | Bei großen Planmengen kann man die Kurve nur noch schätzen | – |
 | **Erwartung statt Einzelfall** | E[T] mittelt über die Ziehungen von k Plänen; ein einzelner Lauf kann besser oder schlechter sein | – |
@@ -256,13 +256,13 @@ with st.expander("📐 Mathematische Formulierung"):
 | $N$, $n$ | Zahl der Pläne ($N = n!$), Zahl der Personen und Aufgaben |
 | $P_j$, $T_j$ | Ersatzziel und wahres Ziel des Plans $j$ (Kosten, kleiner ist besser) |
 | $k$ | Optimierungsstärke: Zahl der zufällig gezogenen Pläne, aus denen der mit dem kleinsten $P$ gewählt wird; $k = \infty$ ist das Optimum von $P$ |
-| $r$ (Rang) | Rang eines Plans, nach $P$ aufsteigend sortiert |
+| $r$ | Rang eines Plans, nach $P$ aufsteigend sortiert |
 | $q_r(k)$ | Wahrscheinlichkeit, dass der Plan auf Rang $r$ gewählt wird |
 | $T_{(r)}$, $P_{(r)}$ | wahres Ziel und Ersatzziel des Plans auf Rang $r$ |
 | $\mathbb{E}[T](k)$, $\mathbb{E}[P](k)$ | Erwartungswert von $T$ bzw. $P$ über die Wahl |
 | $a_{i\pi(i)}$, $\varepsilon$, $\sigma$ | Kosten, wenn Person $i$ die Aufgabe $\pi(i)$ übernimmt; Messfehler und seine Standardabweichung |
 | $h_{i\pi(i)}$, $w$ | verdeckte Kosten und ihr Gewicht im wahren Ziel |
-| $r$ (Korrelation), $\Phi$, $z_1$, $z_2$ | Korrelation der verdeckten Kosten mit den Kosten $a$; Verteilungsfunktion der Standardnormalverteilung; unabhängige Standardnormale |
+| $\rho$, $\Phi$, $z_1$, $z_2$ | Korrelation der verdeckten Kosten mit den Kosten $a$; Verteilungsfunktion der Standardnormalverteilung; unabhängige Standardnormale |
 
 [Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/goodhart-kurve-erklaert.html#fachleute)
         """
@@ -276,11 +276,11 @@ gewählt. Die Summe der $q_r(k)$ ist 1; für $k = 1$ sind alle gleich $1/N$, fü
 
 **Erwartung.** $\mathbb{E}[T](k) = \sum_r q_r(k)\, T_{(r)}$ und $\mathbb{E}[P](k) = \sum_r q_r(k)\, P_{(r)}$; $k = \infty$ ist der Plan auf Rang 1. $\mathbb{E}[P](k)$ ist nicht steigend in $k$; $\mathbb{E}[T](k)$ kann steigen. **Anstieg** heißt $(\mathbb{E}[T](\infty) - \min_k \mathbb{E}[T](k)) / \min_k \mathbb{E}[T](k)$.
 
-**Modelle.** *Rauschen:* $T = \sum a_{i\pi(i)}$, $P = \sum (a_{i\pi(i)} + \varepsilon_{i\pi(i)})$ mit $\varepsilon \sim \mathcal{N}(0, \sigma^2)$ unabhängig. *Verdeckt:* $P = \sum a_{i\pi(i)}$, $T = P + w \sum h_{i\pi(i)}$; $a = 100\,\Phi(z_1)$, $h = 100\,\Phi(r z_1 + \sqrt{1 - r^2} z_2)$ mit unabhängigen Standardnormalen $z_1, z_2$ (Gauß-Kopula, Korrelation $r$ der Normalen). *Falsches Maß:* $P = \sum a_{i\pi(i)}$, $T = \max_i a_{i\pi(i)}$.
+**Modelle.** *Rauschen:* $T = \sum a_{i\pi(i)}$, $P = \sum (a_{i\pi(i)} + \varepsilon_{i\pi(i)})$ mit $\varepsilon \sim \mathcal{N}(0, \sigma^2)$ unabhängig. *Verdeckt:* $P = \sum a_{i\pi(i)}$, $T = P + w \sum h_{i\pi(i)}$; $a = 100\,\Phi(z_1)$, $h = 100\,\Phi(\rho z_1 + \sqrt{1 - \rho^2} z_2)$ mit unabhängigen Standardnormalen $z_1, z_2$ (Gauß-Kopula, Korrelation $\rho$ der Normalen). *Falsches Maß:* $P = \sum a_{i\pi(i)}$, $T = \max_i a_{i\pi(i)}$.
 
 **Lücke.** $(\mathbb{E}[T] - \mathbb{E}[P]) / \mathbb{E}[T]$ (nur wenn $P$ und $T$ dieselbe Einheit haben). **Frische Messung.** Ist $\varepsilon'$ eine unabhängige zweite Messung, so gilt für jeden festen Plan $\mathbb{E}[P'] = T$: die Lücke verschwindet im Mittel auf frischen Daten, nicht auf den Daten, die ausgewählt haben.
 
-**Literatur.** Manheim und Garrabrant, „Categorizing Variants of Goodhart's Law“ (arXiv 1803.04585): Überoptimierung auf Basis von Metriken, wenn eine Metrik „to an extent that further optimization is ineffective or harmful“ benutzt wird (Abstract gelesen; die Namen der vier Arten stehen dort nicht). Gao, Schulman und Hilton, „Scaling Laws for Reward Model Overoptimization“ (arXiv 2210.10760): Proxy-Belohnung zu stark zu optimieren kann die „ground truth performance“ verschlechtern, gemessen unter anderem mit Best-of-n-Sampling (Abstract gelesen; die Funktionsformen stehen dort nicht). Smith und Winkler, „The Optimizer's Curse“ (Management Science 2006): nicht gelesen. Diese Demo übernimmt keine Zahl daraus; alle Zahlen sind Messungen an den Rechenmodellen der Demo.
+**Literatur.** Manheim und Garrabrant, „Categorizing Variants of Goodhart's Law“ (arXiv 1803.04585, Fassung 4 von 2019), unterscheiden vier Arten von Goodhart-Effekten (regressional, extremal, causal, adversarial); das Rauschmodell dieser Demo entspricht ihrem einfachen Modell der ersten Art (Ersatzgröße gleich Ziel plus normalverteilter Fehler), hier mit dem Fehler je Eintrag. Gao, Schulman und Hilton, „Scaling Laws for Reward Model Overoptimization“ (arXiv 2210.10760), optimieren Sprachmodelle gegen ein gelerntes Belohnungsmodell, unter anderem mit Best-of-n-Sampling: Zu starkes Optimieren kann die „ground truth performance“ verschlechtern. Smith und Winkler, „The Optimizer's Curse“ (Management Science 52(3), 2006), zeigen in Proposition 1: Wählt man nach bedingt unverzerrten Schätzwerten aus, ist die gewählte Alternative im Erwartungswert nicht besser als geschätzt. Diese Demo übernimmt keine Zahl aus diesen Arbeiten; alle Zahlen sind Messungen an den Rechenmodellen der Demo.
         """
     )
 

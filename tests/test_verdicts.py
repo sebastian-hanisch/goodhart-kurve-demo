@@ -72,9 +72,9 @@ def test_sweep_verdicts_carry_the_phase_zero_numbers():
     hidden = ev.hidden_sweep()
     assert [hidden[(1, r)]["declines"] for r in (50, 0, -50, -90)] == [11, 17, 17, 16] and [hidden[(2, r)]["declines"] for r in (50, 0, -50, -90)] == [13, 17, 17, 20]
     assert [hidden[(2, r)]["harm"] for r in (50, 0, -50, -90)] == [0, 4, 11, 20]
-    assert "w = 2, r = -0,9: 20 von 20" in ev.verdict_hidden_sweep(hidden)[1]
+    assert "w = 2, ρ = -0,9: 20 von 20" in ev.verdict_hidden_sweep(hidden)[1]
     mx = ev.max_sweep()
     assert (mx["declines"], mx["harm"]) == (8, 0) and "Anstieg nach dem Minimum in 8 von 20 Instanzen" in ev.verdict_max_sweep(mx)[1]
     sp = ev.spearman_sweep()
     text = ev.verdict_spearman_sweep(sp, hidden, noise)[1]
-    assert "Rauschen, σ = 25: Spearman Median 0,78" in text and "verdeckt, w = 2, r = −0,9: Spearman Median -0,62" in text and "in 12 von 20 Instanzen (Rauschen, σ = 25) und in 11 von 20" in text
+    assert "Rauschen, σ = 25: Spearman Median 0,78" in text and "verdeckt, w = 2, ρ = −0,9: Spearman Median -0,62" in text and "in 12 von 20 Instanzen (Rauschen, σ = 25) und in 11 von 20" in text

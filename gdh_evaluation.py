@@ -169,8 +169,8 @@ def max_sweep(n: int = C.SWEEP_N, seeds=C.SWEEP_SEEDS) -> dict:
 
 def spearman_sweep(n: int = C.SWEEP_N, seeds=C.SPEARMAN_SEEDS) -> dict:
     """Rangkorrelation von P und T über alle Pläne (Min/Median/Max über die Instanzen) für typische Einstellungen."""
-    cases = {"Rauschen, σ = 25": lambda s: S.make_noise(n, s, 25), "verdeckt, w = 1, r = +0,5": lambda s: S.make_hidden(n, s, 0.5, 1), "verdeckt, w = 1, r = −0,5": lambda s: S.make_hidden(n, s, -0.5, 1),
-             "verdeckt, w = 2, r = −0,9": lambda s: S.make_hidden(n, s, -0.9, 2), "Summe gegen Maximum": lambda s: S.make_max(n, s)}
+    cases = {"Rauschen, σ = 25": lambda s: S.make_noise(n, s, 25), "verdeckt, w = 1, ρ = +0,5": lambda s: S.make_hidden(n, s, 0.5, 1), "verdeckt, w = 1, ρ = −0,5": lambda s: S.make_hidden(n, s, -0.5, 1),
+             "verdeckt, w = 2, ρ = −0,9": lambda s: S.make_hidden(n, s, -0.9, 2), "Summe gegen Maximum": lambda s: S.make_max(n, s)}
     out = {}
     for name, maker in cases.items():
         out[name] = _q3([A.rank_correlation(*maker(s)[:2]) for s in seeds])
@@ -234,7 +234,7 @@ def verdict_noise_sweep(res: dict) -> tuple[str, str]:
 
 
 def verdict_hidden_sweep(res: dict) -> tuple[str, str]:
-    cells = [f"w = {w}, r = {de(r / 100, 1)}: {x['declines']} von {x['seeds']} (Anstieg Median {pct(x['rise'][1])}, Maximum {pct(x['rise'][2])}; Optimum schlechter als Zufallsplan {x['harm']}; Gewinn Median {pct(x['gain'][1])})"
+    cells = [f"w = {w}, ρ = {de(r / 100, 1)}: {x['declines']} von {x['seeds']} (Anstieg Median {pct(x['rise'][1])}, Maximum {pct(x['rise'][2])}; Optimum schlechter als Zufallsplan {x['harm']}; Gewinn Median {pct(x['gain'][1])})"
              for (w, r), x in res.items()]
     return "info", f"Verdeckte Kosten, n = {C.SWEEP_N}, Instanzen mit Anstieg nach dem Minimum, je {len(C.SWEEP_SEEDS)} feste Instanzen: " + "; ".join(cells) + "."
 
@@ -247,4 +247,4 @@ def verdict_max_sweep(r: dict) -> tuple[str, str]:
 def verdict_spearman_sweep(res: dict, hid: dict, noi: dict) -> tuple[str, str]:
     parts = [f"{name}: Spearman Median {de(v[1], 2)}" for name, v in res.items()]
     return "info", (f"Rangkorrelation von P und T über alle Pläne (je {len(C.SPEARMAN_SEEDS)} Instanzen): " + "; ".join(parts) + f". Trotz Korrelation steigt T nach dem Minimum in {noi[25]['declines']} von {noi[25]['seeds']} Instanzen "
-                    f"(Rauschen, σ = 25) und in {hid[(1, 50)]['declines']} von {hid[(1, 50)]['seeds']} (verdeckt, w = 1, r = +0,5).")
+                    f"(Rauschen, σ = 25) und in {hid[(1, 50)]['declines']} von {hid[(1, 50)]['seeds']} (verdeckt, w = 1, ρ = +0,5).")
